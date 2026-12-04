@@ -1,3 +1,13 @@
 {
-  "programmes": []
+  "programmes": [
+    {
+      "title": "CAMPUS LINE - Module 1",
+      "date": "2026-12-05",
+      "endDate": "2027-01-21",
+      "campus": "",
+      "description": "CAMPUS LINE is a platform to connect, inspire, and empower college students through faith, fellowship, and meaningful activities. It aims to bring students closer to Christ, build lasting friendships, and encourage them to become positive leaders and witnesses of faith on their campuses.",
+      "registerUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdEhaPI2RHaj9wPOhL4q-Fj4p3wgEXCsuHgpD9iLRikoIjcVA/viewform?usp=publish-editor",
+      "registerBy": "2027-01-21"
+    }
+  ]
 }

@@ -616,8 +616,7 @@ img{max-width:100%}
 .empty b{font-family:var(--f-body);font-size:18px}
 @media(max-width:640px){.prog-grid,.updates{grid-template-columns:1fr;gap:14px}.prog{padding:18px}.upd-copy{padding:17px 18px 19px}.upd:not(.has-poster){padding:18px}}
 
-/* ---- performance and accessibility: avoid expensive pointer and ambient loops ---- */
-.cursor-glow,.cursor-dot{display:none!important}
+/* ---- performance and accessibility: keep pointer glow on fine pointers ---- */
 .layer{will-change:auto}
 .verse .mosaic,.verse .rays,.verse .aura b,.verse blockquote,.verse .sparks i{animation:none!important;will-change:auto!important}
 .verse .mosaic{transform:none!important}

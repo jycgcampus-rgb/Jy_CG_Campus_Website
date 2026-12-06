@@ -7,7 +7,11 @@
   <title>JY Campus · Admin</title>
 </head>
 <body>
-  <!-- Decap CMS dashboard. Settings live in admin/config.yml -->
+  <!-- Decap CMS dashboard. Content settings live in admin/config.yml; the login runs through /api/auth on this same site (Cloudflare). -->
+  <script>window.CMS_MANUAL_INIT = true;</script>
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+  <script>
+    CMS.init({ config: { backend: { name: "github", repo: "jycgcampus-rgb/Jy_CG_Campus_Website", branch: "main", base_url: location.origin, auth_endpoint: "api/auth", commit_messages: { update: "Update {{slug}} from the admin dashboard" } } } });
+  </script>
 </body>
 </html>

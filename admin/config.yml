@@ -1,13 +1,12 @@
 # ============================================================
 #  Admin dashboard settings (Decap CMS)
 #  Connected to the GitHub repository jycgcampus-rgb/Jy_CG_Campus_Website
-#  (branch: main). Login runs through Netlify's GitHub OAuth provider.
+#  (branch: main). Login runs through the /api/auth function on Cloudflare Pages.
 # ============================================================
 backend:
   name: github
   repo: jycgcampus-rgb/Jy_CG_Campus_Website
   branch: main
-  base_url: https://api.netlify.com
   commit_messages:
     update: "Update {{slug}} from the admin dashboard"
 

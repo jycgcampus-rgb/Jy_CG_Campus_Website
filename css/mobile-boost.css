@@ -1,73 +1,10 @@
-/* JY Campus - mobile punch-up
-   Add this file to the site and link it AFTER the main stylesheet:
-   <link rel="stylesheet" href="/assets/css/mobile-boost.css">
-   Only applies on phones and small tablets. Desktop is untouched. */
+/* JY Campus - gentle mobile brightness boost
+   Only applies on phones and small tablets (640px and under).
+   Keeps your existing colours, fonts and layout.
+   It only lifts brightness and colour saturation slightly. */
 
 @media (max-width: 640px) {
-  :root {
-    --jy-accent: #ff4d6d;
-    --jy-accent-2: #ffb703;
-    --jy-glow: rgba(255, 77, 109, 0.35);
-  }
-
-  body {
-    background:
-      radial-gradient(circle at 15% 10%, rgba(255, 77, 109, 0.35), transparent 40%),
-      radial-gradient(circle at 90% 30%, rgba(255, 183, 3, 0.25), transparent 45%),
-      linear-gradient(160deg, #1b1464 0%, #07071c 70%);
-    color: #ffffff;
-    line-height: 1.5;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2 {
-    font-weight: 800;
-    letter-spacing: -0.01em;
-    background: linear-gradient(90deg, var(--jy-accent), var(--jy-accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  h1 { font-size: clamp(2.2rem, 11vw, 3rem); }
-  h2 { font-size: clamp(1.5rem, 7vw, 2rem); }
-
-  a, button, .btn {
-    min-height: 48px;
-    min-width: 48px;
-    border-radius: 14px;
-  }
-
-  a, button, .btn, [role="button"] {
-    background: linear-gradient(90deg, var(--jy-accent), var(--jy-accent-2));
-    color: #07071c;
-    font-weight: 700;
-    box-shadow: 0 8px 24px var(--jy-glow);
-    transition: transform 0.15s ease;
-  }
-
-  a:active, button:active, .btn:active {
-    transform: scale(0.96);
-  }
-
-  .card, article, section > div, .update-card {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 18px;
-    padding: 16px;
-    margin-bottom: 14px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(6px);
-  }
-
-  img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 14px;
-  }
-
-  p, li {
-    font-size: 1.02rem;
-    color: #e9e9f5;
+  html {
+    filter: saturate(1.12) brightness(1.05);
   }
 }

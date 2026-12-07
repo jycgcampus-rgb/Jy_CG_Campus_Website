@@ -1,3 +1,13 @@
 {
-  "programmes": []
+  "programmes": [
+    {
+      "title": "CAMPUS LINE ( MODULE - 1 )",
+      "date": "2026-12-07",
+      "endDate": "2027-01-21",
+      "campus": "",
+      "description": "A call to love Jesus first and serve alongside Him. Step forward in faith, build authentic fellowship, and transform your campus together.",
+      "registerBy": "2027-01-21",
+      "registerUrl": "https://docs.google.com/forms/d/e/1FAIpQLSdEhaPI2RHaj9wPOhL4q-Fj4p3wgEXCsuHgpD9iLRikoIjcVA/viewform?usp=header"
+    }
+  ]
 }

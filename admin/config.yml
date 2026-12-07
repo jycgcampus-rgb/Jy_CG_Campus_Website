@@ -1,7 +1,7 @@
 # ============================================================
 #  Admin dashboard settings (Decap CMS)
 #  Connected to the GitHub repository jycgcampus-rgb/Jy_CG_Campus_Website
-#  (branch: main). Login runs through the /api/auth function on Cloudflare Pages.
+#  (branch: main). Login runs through the /api/auth function on Cloudflare Workers.
 # ============================================================
 backend:
   name: github
@@ -66,7 +66,8 @@ collections:
             fields:
               - { label: "Date", name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "DD MMM YYYY", time_format: false }
               - { label: "Headline", name: title, widget: string }
-              - { label: "Poster / image (optional)", name: image, widget: image, required: false, choose_url: false, hint: "Upload a poster or choose an image. Landscape images work best." }
+              - { label: "Poster / image (optional)", name: image, widget: image, required: false, choose_url: false, hint: "Upload a poster or choose an image. Landscape images work best (about 1200px wide, under 200 KB)." }
+              - { label: "QR code / registration image (optional)", name: qr, widget: image, required: false, choose_url: false, hint: "Upload a QR code image. Keep it sharp and unscaled (about 500px)." }
               - { label: "Details / caption (optional)", name: body, widget: text, required: false, hint: "Write a short update. Older entries that contain only an image path will continue to work." }
 
       - name: links
@@ -118,7 +119,7 @@ collections:
                 fields:
                   - { label: "Name", name: name, widget: string, required: false, hint: "Leave empty to show 'Name to be added'" }
                   - { label: "Role", name: role, widget: string, required: false, hint: "e.g. Coordinator. Leave empty for members." }
-                  - { label: "Photo (square works best)", name: photo, widget: image, required: false, choose_url: false }
+                  - { label: "Photo (square works best, about 400px)", name: photo, widget: image, required: false, choose_url: false }
           - label: "Core Campus Teams"
             name: campuses
             widget: list

@@ -555,7 +555,6 @@ img{max-width:100%}
  .orbit .spin,.orbit .face img,.light .core,.orbit .tagline{animation:none!important}
  .layer.aurora,.layer.stars{will-change:auto}
  .verse .rays,.verse .sparks{display:none}
- .cursor-glow,.cursor-dot{display:none}
 }
 
 /* ---- scroll story ---- */
@@ -642,3 +641,10 @@ img{max-width:100%}
 @keyframes regglow{50%{box-shadow:0 0 0 9px rgba(217,189,123,0),0 0 22px rgba(217,189,123,.35)}}
 @media(hover:hover) and (pointer:fine){.prog:hover{translate:0 -8px;scale:1.03;border-color:color-mix(in srgb,var(--c,#d9bd7b) 65%,transparent);box-shadow:0 26px 54px rgba(0,0,0,.4),0 0 34px color-mix(in srgb,var(--c,#d9bd7b) 18%,transparent);z-index:2}.prog:hover::after{opacity:1}}
 @media(prefers-reduced-motion:reduce){.prog .btn.primary.small{animation:none}.pop.in .cal{animation:none}}
+
+/* ---- programme cards: bullet points ---- */
+.prog .rich{display:grid;gap:12px;white-space:normal}
+.prog .lead{margin:0;font-size:14.5px;font-weight:600;line-height:1.5;color:#f6f2e8}
+.prog .pts{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.prog .pts li{position:relative;padding-left:22px;font-size:13.5px;line-height:1.5;color:rgba(239,241,245,.78)}
+.prog .pts li::before{content:"✦";position:absolute;left:0;top:1px;font-size:11px;line-height:1.9;color:var(--c,#d9bd7b)}

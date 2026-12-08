@@ -248,8 +248,15 @@
   }
 
   function tidyTitle(t) { return String(t || "").replace(/\s*\(\s*([^)]*?)\s*\)?\s*$/, " · $1").replace(/(module)\s*[-–]\s*(\d)/i, "$1 $2").replace(/\s{2,}/g, " ").trim(); }
+  function descBlock(text) {
+    var intro = [], pts = [];
+    String(text || "").split(/\r?\n/).map(function (s) { return s.trim(); }).filter(Boolean).forEach(function (l) { var m = l.match(/^[-•*]\s+(.*)$/); if (m) pts.push(m[1]); else intro.push(l); });
+    if (!pts.length) return null;
+    return h("div", { cls: "desc rich" }, intro.length ? h("p", { cls: "lead", text: intro.join(" ") }) : null, h("ul", { cls: "pts" }, pts.map(function (x) { return h("li", { text: x }); })));
+  }
   function progCard(p, past) {
-    var long = !!(p.description && p.description.length > 150);
+    var rich = descBlock(p.description);
+    var long = !rich && !!(p.description && p.description.length > 150);
     var d = pd(p.date), reg = safeUrl(p.registerUrl), t = todayIso();
     var open = !past && reg && (!p.registerBy || p.registerBy >= t);
     var camp = S.campuses.filter(function (c) { return c.id === p.campus; })[0];
@@ -261,7 +268,7 @@
             h("span", { text: longDate(p.date) + (p.endDate && p.endDate !== p.date ? " – " + longDate(p.endDate) : "") + (p.time ? " · " + p.time : "") }),
             p.venue ? h("span", { text: p.venue }) : null,
             camp ? h("span", { text: camp.name + " campus" }) : null))),
-      p.description ? h("p", { cls: "desc" + (long ? " clamp" : ""), text: p.description }) : null,
+      rich || (p.description ? h("p", { cls: "desc" + (long ? " clamp" : ""), text: p.description }) : null),
       long ? h("button", { cls: "more", type: "button", "aria-expanded": "false", text: "Read more ↓", onclick: function (e) { var b = e.currentTarget, d = b.closest(".prog").querySelector(".desc"), c = d.classList.toggle("clamp"); b.textContent = c ? "Read more ↓" : "Show less ↑"; b.setAttribute("aria-expanded", String(!c)); } }) : null,
       past ? null : h("div", { cls: "foot" },
         open ? h("a", { cls: "btn primary small", href: reg, target: "_blank", rel: "noopener" }, "Register", h("span", { cls: "arrow", text: "→" })) :
@@ -539,6 +546,17 @@
     if (pg && window.matchMedia("(pointer:fine)").matches) pg.addEventListener("pointermove", function (e) { pe = e; if (pr) return; pr = requestAnimationFrame(function () { pr = 0; var c = pe.target.closest && pe.target.closest(".prog"); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty("--px", (pe.clientX - r.left) + "px"); c.style.setProperty("--py", (pe.clientY - r.top) + "px"); }); }, { passive: true });
     var tm = document.getElementById("teams"); if (tm) tm.addEventListener("click", function () { setTimeout(scan, 60); });
   }
+  function bindCursor() {
+    if (reduce || !window.matchMedia("(pointer:fine)").matches) return;
+    var glow = document.querySelector(".cursor-glow"), dot = document.querySelector(".cursor-dot"); if (!glow || !dot) return;
+    var x = 0, y = 0, t = null, tick = false;
+    window.addEventListener("pointermove", function (e) {
+      document.body.classList.add("has-cursor"); x = e.clientX; y = e.clientY; t = e.target;
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () { tick = false; var tr = "translate3d(" + x + "px," + y + "px,0)"; glow.style.transform = tr; dot.style.transform = tr; dot.classList.toggle("big", !!(t && t.closest && t.closest("a,button,input,[data-tilt],.prog,.card"))); });
+    }, { passive: true });
+    document.documentElement.addEventListener("pointerleave", function () { document.body.classList.remove("has-cursor"); });
+  }
   function bindWords() {
     var box = document.querySelector(".word-swap"); if (!box || reduce) return;
     var spans = box.querySelectorAll("span"), i = 0;
@@ -569,7 +587,7 @@
       if (go) { selectTeam(go.dataset.goto, null); document.getElementById("teams").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }
       if (e.target.closest("a,button") && !e.target.closest(".dock .play")) click();
     });
-    bindReveal(); bindTilt(document); bindScroll(); pauseOffscreen(); fx(); bindWords();
+    bindReveal(); bindTilt(document); bindScroll(); bindCursor(); pauseOffscreen(); fx(); bindWords();
   }
   function getJSON(u) { return fetch(u, { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); }); }
   Promise.all(["site", "teams", "programmes", "updates", "links"].map(function (n) { return getJSON("content/" + n + ".json"); })).then(function (d) {

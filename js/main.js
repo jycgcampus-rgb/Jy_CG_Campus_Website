@@ -247,19 +247,22 @@
     renderPanel();
   }
 
+  function tidyTitle(t) { return String(t || "").replace(/\s*\(\s*([^)]*?)\s*\)?\s*$/, " · $1").replace(/(module)\s*[-–]\s*(\d)/i, "$1 $2").replace(/\s{2,}/g, " ").trim(); }
   function progCard(p, past) {
+    var long = !!(p.description && p.description.length > 150);
     var d = pd(p.date), reg = safeUrl(p.registerUrl), t = todayIso();
     var open = !past && reg && (!p.registerBy || p.registerBy >= t);
     var camp = S.campuses.filter(function (c) { return c.id === p.campus; })[0];
     return h("article", { cls: "prog", "data-reveal": "", style: camp ? "--c:" + camp.accent : null },
       h("div", { cls: "top" },
         h("div", { cls: "cal", "aria-hidden": "true" }, h("div", { cls: "m", text: MON[d.getMonth()] }), h("div", { cls: "d", text: String(d.getDate()) }), h("div", { cls: "w", text: DOW[d.getDay()] })),
-        h("div", { style: "min-width:0" }, h("h3", { text: p.title }),
+        h("div", { style: "min-width:0" }, h("h3", { text: tidyTitle(p.title) }),
           h("div", { cls: "info" },
             h("span", { text: longDate(p.date) + (p.endDate && p.endDate !== p.date ? " – " + longDate(p.endDate) : "") + (p.time ? " · " + p.time : "") }),
             p.venue ? h("span", { text: p.venue }) : null,
             camp ? h("span", { text: camp.name + " campus" }) : null))),
-      p.description ? h("p", { text: p.description }) : null,
+      p.description ? h("p", { cls: "desc" + (long ? " clamp" : ""), text: p.description }) : null,
+      long ? h("button", { cls: "more", type: "button", "aria-expanded": "false", text: "Read more ↓", onclick: function (e) { var b = e.currentTarget, d = b.closest(".prog").querySelector(".desc"), c = d.classList.toggle("clamp"); b.textContent = c ? "Read more ↓" : "Show less ↑"; b.setAttribute("aria-expanded", String(!c)); } }) : null,
       past ? null : h("div", { cls: "foot" },
         open ? h("a", { cls: "btn primary small", href: reg, target: "_blank", rel: "noopener" }, "Register", h("span", { cls: "arrow", text: "→" })) :
           h("span", { cls: "chip todo", text: reg ? "Registration closed" : "Registration link to be added" }),

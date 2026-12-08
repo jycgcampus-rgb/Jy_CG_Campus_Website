@@ -622,3 +622,10 @@ img{max-width:100%}
 .verse .mosaic{transform:none!important}
 @media(hover:hover) and (pointer:fine){.prog:hover,.upd:hover{translate:0 -2px}}
 @media(prefers-reduced-motion:reduce){.prog,.upd,.upd-poster{transition:none!important}.prog:hover,.upd:hover{transform:none;translate:none}}
+
+/* ---- programme cards: calmer ---- */
+.prog .desc{white-space:pre-line;margin:0;font-size:14px;line-height:1.65;color:rgba(239,241,245,.72)}
+.prog .desc.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.prog .more{align-self:flex-start;background:none;border:0;padding:0;color:var(--warm-gold,#e6c978);font:600 13px var(--f-body,"DM Sans",sans-serif);cursor:pointer}
+.prog .more:hover,.prog .more:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
+.prog .foot{margin-top:auto;padding-top:8px}

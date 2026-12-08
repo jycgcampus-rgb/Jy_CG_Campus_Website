@@ -629,3 +629,16 @@ img{max-width:100%}
 .prog .more{align-self:flex-start;background:none;border:0;padding:0;color:var(--warm-gold,#e6c978);font:600 13px var(--f-body,"DM Sans",sans-serif);cursor:pointer}
 .prog .more:hover,.prog .more:focus-visible{text-decoration:underline;text-underline-offset:3px;outline:none}
 .prog .foot{margin-top:auto;padding-top:8px}
+
+/* ---- programme cards: pop-in, glow, hover ---- */
+.pop[data-pop=zoomx].in{animation:pop-big .95s cubic-bezier(.22,1.2,.36,1) backwards;animation-delay:calc(var(--k,0)*130ms)}
+@keyframes pop-big{0%{opacity:0;scale:.55;translate:0 56px}55%{opacity:1}100%{scale:1;translate:0 0}}
+.pop.in .cal{animation:cal-pop .65s .4s cubic-bezier(.3,1.7,.5,1) backwards}
+@keyframes cal-pop{from{opacity:0;scale:.4;rotate:-8deg}}
+.prog{background:linear-gradient(155deg,rgba(36,50,78,.94),rgba(12,21,37,.97));border:1px solid rgba(255,255,255,.09);box-shadow:0 18px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05);transition:translate .35s cubic-bezier(.2,.8,.2,1),scale .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .35s}
+.prog::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--px,50%) var(--py,0%),color-mix(in srgb,var(--c,#d9bd7b) 20%,transparent),transparent 70%)}
+.prog .cal{background:linear-gradient(160deg,rgba(217,189,123,.22),rgba(217,189,123,.06));box-shadow:0 0 18px rgba(217,189,123,.18)}
+.prog .btn.primary.small{box-shadow:0 0 0 0 rgba(217,189,123,.5);animation:regglow 2.8s ease-in-out infinite}
+@keyframes regglow{50%{box-shadow:0 0 0 9px rgba(217,189,123,0),0 0 22px rgba(217,189,123,.35)}}
+@media(hover:hover) and (pointer:fine){.prog:hover{translate:0 -8px;scale:1.03;border-color:color-mix(in srgb,var(--c,#d9bd7b) 65%,transparent);box-shadow:0 26px 54px rgba(0,0,0,.4),0 0 34px color-mix(in srgb,var(--c,#d9bd7b) 18%,transparent);z-index:2}.prog:hover::after{opacity:1}}
+@media(prefers-reduced-motion:reduce){.prog .btn.primary.small{animation:none}.pop.in .cal{animation:none}}

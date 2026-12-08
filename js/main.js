@@ -528,13 +528,16 @@
     var cs = document.querySelector("#structure .carlo, #structure [class*=carlo]"); if (cs) { cs.classList.add("fxc"); go.observe(cs); }
     var pio = new IntersectionObserver(function (en) { var k = 0; en.forEach(function (e) { if (e.isIntersecting) { e.target.style.setProperty("--k", k++); e.target.classList.add("in"); pio.unobserve(e.target); } }); }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     function scan() {
-      [["#teams .card", "zoom"], ["#programmes .prog", "slide"], ["#updates .updates > *", "up"]].forEach(function (g) {
+      [["#teams .card", "zoom"], ["#programmes .prog", "zoomx"], ["#updates .updates > *", "up"]].forEach(function (g) {
         [].forEach.call(document.querySelectorAll(g[0]), function (el, i) {
           if (el.dataset.pop) return; el.dataset.pop = g[1] === "slide" ? (i % 2 ? "r" : "l") : g[1]; el.classList.add("pop"); pio.observe(el);
         });
       });
     }
-    scan(); var tm = document.getElementById("teams"); if (tm) tm.addEventListener("click", function () { setTimeout(scan, 60); });
+    scan();
+    var pg = document.getElementById("programmes"), pr = 0, pe = null;
+    if (pg && window.matchMedia("(pointer:fine)").matches) pg.addEventListener("pointermove", function (e) { pe = e; if (pr) return; pr = requestAnimationFrame(function () { pr = 0; var c = pe.target.closest && pe.target.closest(".prog"); if (!c) return; var r = c.getBoundingClientRect(); c.style.setProperty("--px", (pe.clientX - r.left) + "px"); c.style.setProperty("--py", (pe.clientY - r.top) + "px"); }); }, { passive: true });
+    var tm = document.getElementById("teams"); if (tm) tm.addEventListener("click", function () { setTimeout(scan, 60); });
   }
   function bindWords() {
     var box = document.querySelector(".word-swap"); if (!box || reduce) return;
